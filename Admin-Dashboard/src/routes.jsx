@@ -8,6 +8,7 @@ import SettingsPage from './pages1/settings';
 import ThemePage from './pages1/theme';
 import CreateCategory from './pages/createCategory';
 import DisplayCategories from './pages/DisplayCategory';
+import EditCategory from './pages/EditCategory';
 
 export const routes = [
   {
@@ -32,6 +33,10 @@ export const routes = [
       {
         path: 'display-category',
         element: <DisplayCategories/>
+      },
+      {
+        path: 'edit-category/:id',
+        element: <EditCategory/>
       },
       {
         path: 'settings',

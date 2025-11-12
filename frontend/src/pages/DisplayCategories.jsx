@@ -56,6 +56,7 @@ function DisplayCategories() {
                                 <tr>
                                     <th scope="col">Category Name</th>
                                     <th scope="col">Description</th>
+                                  
                                     
                                 </tr>
                             </thead>

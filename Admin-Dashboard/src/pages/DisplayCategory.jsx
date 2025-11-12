@@ -12,7 +12,8 @@ import EditIcon from "@mui/icons-material/Edit";
 import { Box, Card, Container, Stack, Typography, Alert,Unstable_Grid2 as Grid } from "@mui/material";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { id } from "date-fns/locale";
+import { useNavigate } from "react-router-dom";
+
 
 function DisplayCategories() {
   const [categories, setCategories] = useState([]);
@@ -21,6 +22,8 @@ function DisplayCategories() {
     success: true,
     message: "",
   });
+
+  const navigate =useNavigate();
 
   const apiUrl = "http://localhost:3001";
 
@@ -60,7 +63,9 @@ function DisplayCategories() {
     fetchCategories();
   };
 
-  const editCategories = async (id) => {};
+  const editCategories = async (id) => {
+navigate(`/edit-category/${id}`)
+  };
 
   useEffect(() => {
     fetchCategories();
@@ -110,6 +115,7 @@ function DisplayCategories() {
                               <TableRow key={cat._id}>
                                 <TableCell>{cat.name}</TableCell>
                                 <TableCell>{cat.description}</TableCell>
+                                <TableCell>
                                 <Stack direction="row" spacing={1}>
                                   <IconButton
                                     aria-label="Edit"
@@ -124,6 +130,7 @@ function DisplayCategories() {
                                     <DeleteIcon />
                                   </IconButton>
                                 </Stack>
+                                </TableCell>
                               </TableRow>
                             );
                           })}
